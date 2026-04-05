@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Admin - Applications{% endblock %}
+{% block content %}
+<h2 class="mb-3">All Applications</h2>
+
+<table class="table table-striped table-bordered">
+  <thead>
+    <tr>
+      <th>Student</th>
+      <th>Roll No</th>
+      <th>Company</th>
+      <th>Job Title</th>
+      <th>Applied On</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for a in applications %}
+    <tr>
+      <td>{{ a.student_name }}</td>
+      <td>{{ a.roll_no }}</td>
+      <td>{{ a.company_name }}</td>
+      <td>{{ a.job_title }}</td>
+      <td>{{ a.application_date }}</td>
+      <td>{{ a.status }}</td>
+    </tr>
+  {% else %}
+    <tr><td colspan="6" class="text-muted">No applications found.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
+

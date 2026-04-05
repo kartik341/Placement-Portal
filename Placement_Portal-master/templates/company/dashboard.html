@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Company Dashboard{% endblock %}
+{% block content %}
+<h2 class="mb-3">Company Dashboard</h2>
+
+<div class="card mb-4">
+  <div class="card-body">
+    <h5 class="card-title">{{ company.name }}</h5>
+    <p class="card-text mb-1"><strong>HR Contact:</strong> {{ company.hr_contact_name or '-' }}</p>
+    <p class="card-text mb-1"><strong>Email:</strong> {{ company.hr_email or '-' }}</p>
+    <p class="card-text mb-1"><strong>Phone:</strong> {{ company.hr_phone or '-' }}</p>
+    <p class="card-text mb-0"><strong>Website:</strong> {{ company.website or '-' }}</p>
+  </div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-2">
+  <h4 class="mb-0">Your Placement Drives</h4>
+  <a href="{{ url_for('company.create_drive') }}" class="btn btn-primary btn-sm">Create New Drive</a>
+</div>
+
+<table class="table table-striped table-bordered">
+  <thead>
+    <tr>
+      <th>Job Title</th>
+      <th>Deadline</th>
+      <th>Status</th>
+      <th>Applicants</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for d in drives %}
+    <tr>
+      <td>{{ d.job_title }}</td>
+      <td>{{ d.application_deadline or '-' }}</td>
+      <td>{{ d.status }}</td>
+      <td>{{ d.applicant_count }}</td>
+      <td>
+        <a href="{{ url_for('company.edit_drive', drive_id=d.id) }}" class="btn btn-sm btn-secondary">Edit</a>
+        <a href="{{ url_for('company.drive_applications', drive_id=d.id) }}" class="btn btn-sm btn-info">View Applications</a>
+        {% if d.status != 'closed' %}
+        <form method="post" action="{{ url_for('company.close_drive', drive_id=d.id) }}" class="d-inline">
+          <button type="submit" class="btn btn-sm btn-warning">Close</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="5" class="text-muted">No drives yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
+

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{% if drive %}Edit Drive{% else %}Create Drive{% endif %}{% endblock %}
+{% block content %}
+<h2 class="mb-3">{% if drive %}Edit Placement Drive{% else %}Create Placement Drive{% endif %}</h2>
+
+<form method="post">
+  <div class="mb-3">
+    <label class="form-label">Job Title</label>
+    <input type="text" class="form-control" name="job_title" value="{{ drive.job_title if drive else '' }}" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Job Description</label>
+    <textarea class="form-control" name="job_description" rows="4">{{ drive.job_description if drive else '' }}</textarea>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Eligibility Criteria</label>
+    <textarea class="form-control" name="eligibility_criteria" rows="3">{{ drive.eligibility_criteria if drive else '' }}</textarea>
+  </div>
+  <div class="row">
+    <div class="col-md-4 mb-3">
+      <label class="form-label">Application Deadline (YYYY-MM-DD)</label>
+      <input type="text" class="form-control" name="application_deadline" value="{{ drive.application_deadline if drive else '' }}">
+    </div>
+    <div class="col-md-4 mb-3">
+      <label class="form-label">CTC</label>
+      <input type="text" class="form-control" name="ctc" value="{{ drive.ctc if drive else '' }}">
+    </div>
+    <div class="col-md-4 mb-3">
+      <label class="form-label">Location</label>
+      <input type="text" class="form-control" name="location" value="{{ drive.location if drive else '' }}">
+    </div>
+  </div>
+  <button type="submit" class="btn btn-primary">Save</button>
+  <a href="{{ url_for('company.drives') }}" class="btn btn-outline-secondary">Cancel</a>
+</form>
+{% endblock %}
+

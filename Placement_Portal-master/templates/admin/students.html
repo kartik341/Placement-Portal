@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Admin - Students{% endblock %}
+{% block content %}
+<h2 class="mb-3">Students</h2>
+
+<form class="row mb-3" method="get">
+  <div class="col-md-6">
+    <input type="text" class="form-control" name="q" placeholder="Search by name, roll no, or phone" value="{{ query }}">
+  </div>
+  <div class="col-md-2">
+    <button class="btn btn-primary" type="submit">Search</button>
+  </div>
+</form>
+
+<table class="table table-striped table-bordered">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Roll No</th>
+      <th>Department</th>
+      <th>Phone</th>
+      <th>Blacklisted</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for s in students %}
+    <tr>
+      <td>{{ s.name }}</td>
+      <td>{{ s.roll_no }}</td>
+      <td>{{ s.department }}</td>
+      <td>{{ s.phone }}</td>
+      <td>
+        {% if s.blacklisted %}
+          <span class="badge bg-danger">Yes</span>
+        {% else %}
+          <span class="badge bg-success">No</span>
+        {% endif %}
+      </td>
+      <td>
+        <form method="post" action="{{ url_for('admin.toggle_student_blacklist', student_id=s.id) }}">
+          <button class="btn btn-sm {% if s.blacklisted %}btn-success{% else %}btn-warning{% endif %}" type="submit">
+            {% if s.blacklisted %}Unblacklist{% else %}Blacklist{% endif %}
+          </button>
+        </form>
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="6" class="text-muted">No students found.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
+

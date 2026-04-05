@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Admin - Companies{% endblock %}
+{% block content %}
+<h2 class="mb-3">Companies</h2>
+
+<form class="row mb-3" method="get">
+  <div class="col-md-4">
+    <input type="text" class="form-control" name="q" placeholder="Search by name" value="{{ query }}">
+  </div>
+  <div class="col-md-2">
+    <button class="btn btn-primary" type="submit">Search</button>
+  </div>
+</form>
+
+<table class="table table-striped table-bordered">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>HR Contact</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for c in companies %}
+    <tr>
+      <td>{{ c.name }}</td>
+      <td>{{ c.hr_contact_name }}</td>
+      <td>{{ c.approval_status }}</td>
+      <td>
+        <form method="post" action="{{ url_for('admin.set_company_status', company_id=c.id) }}" class="d-inline">
+          <input type="hidden" name="status" value="approved">
+          <button class="btn btn-success btn-sm" type="submit">Approve</button>
+        </form>
+        <form method="post" action="{{ url_for('admin.set_company_status', company_id=c.id) }}" class="d-inline">
+          <input type="hidden" name="status" value="rejected">
+          <button class="btn btn-danger btn-sm" type="submit">Reject</button>
+        </form>
+        <form method="post" action="{{ url_for('admin.set_company_status', company_id=c.id) }}" class="d-inline">
+          <input type="hidden" name="status" value="blacklisted">
+          <button class="btn btn-warning btn-sm" type="submit">Blacklist</button>
+        </form>
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="4" class="text-muted">No companies found.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
+

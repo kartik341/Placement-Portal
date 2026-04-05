@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Drive Applications{% endblock %}
+{% block content %}
+<h2 class="mb-3">Applications for {{ drive.job_title }}</h2>
+
+<p class="mb-3">
+  <strong>Location:</strong> {{ drive.location or '-' }} |
+  <strong>CTC:</strong> {{ drive.ctc or '-' }} |
+  <strong>Status:</strong> {{ drive.status }}
+</p>
+
+<table class="table table-striped table-bordered">
+  <thead>
+    <tr>
+      <th>Student</th>
+      <th>Roll No</th>
+      <th>Department</th>
+      <th>CGPA</th>
+      <th>Phone</th>
+      <th>Applied On</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for a in applications %}
+    <tr>
+      <td>{{ a.student_name }}</td>
+      <td>{{ a.roll_no }}</td>
+      <td>{{ a.department }}</td>
+      <td>{{ a.cgpa or '-' }}</td>
+      <td>{{ a.phone }}</td>
+      <td>{{ a.application_date }}</td>
+      <td>{{ a.status }}</td>
+      <td>
+        <form method="post" action="{{ url_for('company.update_application_status', application_id=a.id) }}" class="d-inline">
+          <input type="hidden" name="status" value="shortlisted">
+          <button class="btn btn-sm btn-warning" type="submit">Shortlist</button>
+        </form>
+        <form method="post" action="{{ url_for('company.update_application_status', application_id=a.id) }}" class="d-inline">
+          <input type="hidden" name="status" value="selected">
+          <button class="btn btn-sm btn-success" type="submit">Select</button>
+        </form>
+        <form method="post" action="{{ url_for('company.update_application_status', application_id=a.id) }}" class="d-inline">
+          <input type="hidden" name="status" value="rejected">
+          <button class="btn btn-sm btn-danger" type="submit">Reject</button>
+        </form>
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="8" class="text-muted">No applications yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+<a href="{{ url_for('company.drives') }}" class="btn btn-outline-secondary">Back to Drives</a>
+{% endblock %}
+
